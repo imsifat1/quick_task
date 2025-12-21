@@ -41,7 +41,6 @@ class NotificationService {
     required String body,
     required DateTime scheduledAt,
   }) async {
-    print('alarm set for $scheduledAt');
     try {
       await _plugin.zonedSchedule(
         id,

@@ -107,13 +107,24 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Card(
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    side: BorderSide(
-                      color: theme.colorScheme.outlineVariant,
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    gradient: LinearGradient(
+                      colors: [
+                        theme.colorScheme.surface,
+                        theme.colorScheme.surfaceVariant.withOpacity(0.6),
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: theme.colorScheme.primary.withOpacity(0.06),
+                        blurRadius: 24,
+                        offset: const Offset(0, 12),
+                      ),
+                    ],
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -125,8 +136,10 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                             labelText: 'Title',
                             prefixIcon: const Icon(Icons.title),
                             filled: true,
+                            fillColor: theme.colorScheme.surfaceVariant.withOpacity(0.5),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(14),
+                              borderSide: BorderSide.none,
                             ),
                           ),
                           validator: (value) =>
@@ -141,10 +154,12 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                           decoration: InputDecoration(
                             labelText: 'Description',
                             prefixIcon: const Icon(Icons.notes),
-                            filled: true,
                             alignLabelWithHint: true,
+                            filled: true,
+                            fillColor: theme.colorScheme.surfaceVariant.withOpacity(0.5),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(14),
+                              borderSide: BorderSide.none,
                             ),
                           ),
                         ),

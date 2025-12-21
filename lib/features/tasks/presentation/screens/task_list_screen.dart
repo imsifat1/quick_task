@@ -49,11 +49,15 @@ class TaskListScreen extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(18),
                       color: theme.colorScheme.surface,
-                      border: Border.all(
-                        color: theme.colorScheme.outlineVariant,
-                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: theme.colorScheme.shadow.withOpacity(0.06),
+                          blurRadius: 20,
+                          offset: const Offset(0, 10),
+                        ),
+                      ],
                     ),
                     child: Row(
                       children: [
@@ -64,33 +68,40 @@ class TaskListScreen extends StatelessWidget {
                                 .read<TaskBloc>()
                                 .add(ToggleTaskStatus(task));
                           },
+                          activeColor: theme.colorScheme.primary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(6),
+                          ),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                task.title,
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  decoration: task.isCompleted
-                                      ? TextDecoration.lineThrough
-                                      : null,
-                                  color: task.isCompleted
-                                      ? theme.colorScheme.outline
-                                      : null,
-                                ),
-                              ),
-                              if (task.description?.isNotEmpty ?? false)
-                                const SizedBox(height: 4),
-                              if (task.description?.isNotEmpty ?? false)
+                          child: Opacity(
+                            opacity: task.isCompleted ? 0.6 : 1,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
                                 Text(
-                                  task.description!,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.bodySmall,
+                                  task.title,
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    decoration: task.isCompleted
+                                        ? TextDecoration.lineThrough
+                                        : null,
+                                    color: task.isCompleted
+                                        ? theme.colorScheme.outline
+                                        : null,
+                                  ),
                                 ),
-                            ],
+                                if (task.description?.isNotEmpty ?? false)
+                                  const SizedBox(height: 4),
+                                if (task.description?.isNotEmpty ?? false)
+                                  Text(
+                                    task.description!,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                              ],
+                            ),
                           ),
                         ),
                         IconButton(

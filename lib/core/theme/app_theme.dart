@@ -4,7 +4,10 @@ class AppTheme {
   static ThemeData light = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
-    colorSchemeSeed: Colors.blue,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: const Color(0xFF5B6CFF), // classy indigo-blue
+      brightness: Brightness.light,
+    ),
   );
 
   static ThemeData dark = ThemeData(

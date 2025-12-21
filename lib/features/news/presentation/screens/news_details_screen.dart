@@ -48,16 +48,22 @@ class NewsDetailScreen extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
                   color: theme.colorScheme.surface,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: theme.colorScheme.outlineVariant,
-                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: theme.colorScheme.shadow.withOpacity(0.05),
+                      blurRadius: 24,
+                      offset: const Offset(0, 12),
+                    ),
+                  ],
                 ),
+
                 child: Text(
                   article.body,
                   style: theme.textTheme.bodyLarge?.copyWith(
-                    height: 1.6,
+                    height: 1.75,
+                    letterSpacing: 0.1,
                   ),
                 ),
               ),
