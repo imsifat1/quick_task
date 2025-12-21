@@ -1,24 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quick_task/app/router.dart';
-import 'package:quick_task/app/theme/theme_state.dart';
 
-import 'theme/theme_cubit.dart';
+import '../core/notifications/request_permission.dart';
+import 'router.dart';
+import '../core/theme/app_theme.dart';
+import '../core/theme/theme_cubit.dart';
 
-class QuickTaskApp extends StatelessWidget {
-  const QuickTaskApp({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      PermissionHelper.requestAllPermissions(context);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => ThemeCubit(),
-      child: BlocBuilder<ThemeCubit, ThemeState>(
-        builder: (context, state) {
+      child: BlocBuilder<ThemeCubit, ThemeMode>(
+        builder: (context, themeMode) {
           return MaterialApp.router(
             debugShowCheckedModeBanner: false,
-            themeMode: state.themeMode,
-            theme: ThemeData.light(useMaterial3: true),
-            darkTheme: ThemeData.dark(useMaterial3: true),
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            themeMode: themeMode,
             routerConfig: AppRouter.router,
           );
         },
@@ -26,3 +41,4 @@ class QuickTaskApp extends StatelessWidget {
     );
   }
 }
+

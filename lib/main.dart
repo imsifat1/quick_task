@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/adapters.dart';
+import 'package:timezone/data/latest.dart' as tz;
 
 import 'app/app.dart';
 import 'core/notifications/notification_service.dart';
+import 'core/theme/theme_cubit.dart';
 import 'features/tasks/data/models/task_model.dart';
 
 void main() async {
@@ -12,7 +14,13 @@ void main() async {
   await Hive.initFlutter();
   // ✅ REGISTER ADAPTER
   Hive.registerAdapter(TaskModelAdapter());
-  await NotificationService().init();
+  await NotificationService().initNotifications();
+  tz.initializeTimeZones();
 
-  runApp(const QuickTaskApp());
+  runApp(
+    BlocProvider(
+      create: (_) => ThemeCubit(),
+      child: const MyApp(),
+    ),
+  );
 }

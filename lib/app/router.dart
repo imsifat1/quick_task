@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../features/news/domain/entities/news_article.dart';
 import '../features/news/presentation/screens/news_details_screen.dart';
 import '../features/news/presentation/screens/news_screen.dart';
+import '../features/profile/presentation/screens/profile_screen.dart';
 import '../features/tasks/domain/entities/task.dart';
 import '../features/tasks/presentation/screens/task_form_screen.dart';
 import '../features/tasks/presentation/screens/task_list_screen.dart';
@@ -42,10 +43,10 @@ class AppRouter {
               return NewsDetailScreen(article: article);
             },
           ),
-          // GoRoute(
-          //   path: '/profile',
-          //   builder: (_, __) => const ProfileScreen(),
-          // ),
+          GoRoute(
+            path: '/profile',
+            builder: (_, __) => const ProfileScreen(),
+          ),
         ],
       ),
     ],
