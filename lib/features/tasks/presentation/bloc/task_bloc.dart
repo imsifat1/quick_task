@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/notifications/notification_service.dart';
 import '../../domain/entities/task.dart';
 import '../../domain/repositories/task_repositories.dart';
 
@@ -28,18 +29,44 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
 
   Future<void> _onAdd(AddTask event, Emitter<TaskState> emit) async {
     await repository.addTask(event.task);
+
+    if (event.task.reminderAt != null) {
+      await NotificationService().scheduleTaskReminder(
+        id: event.task.id.hashCode,
+        title: event.task.title,
+        body: event.task.description ?? 'Task reminder',
+        scheduledAt: event.task.reminderAt!,
+      );
+    }
+
     add(LoadTasks());
   }
+
 
   Future<void> _onUpdate(UpdateTask event, Emitter<TaskState> emit) async {
     await repository.updateTask(event.task);
+
+    if (event.task.reminderAt != null) {
+      await NotificationService().scheduleTaskReminder(
+        id: event.task.id.hashCode,
+        title: event.task.title,
+        body: event.task.description ?? 'Task reminder',
+        scheduledAt: event.task.reminderAt!,
+      );
+    }
+
     add(LoadTasks());
   }
 
+
   Future<void> _onDelete(DeleteTask event, Emitter<TaskState> emit) async {
     await repository.deleteTask(event.id);
+
+    await NotificationService().cancel(event.id.hashCode);
+
     add(LoadTasks());
   }
+
 
   Future<void> _onToggle(
       ToggleTaskStatus event, Emitter<TaskState> emit) async {

@@ -59,7 +59,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
       bloc.add(AddTask(task));
     }
 
-    context.pop();
+    context.go('/tasks');
   }
 
   Future<void> _pickReminder() async {
@@ -92,55 +92,109 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEdit ? 'Edit Task' : 'Add Task'),
+        title: Text(isEdit ? 'Edit Task' : 'New Task'),
+        centerTitle: false,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            children: [
-              TextFormField(
-                controller: _titleController,
-                decoration: const InputDecoration(
-                  labelText: 'Title',
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Card(
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(
+                      color: theme.colorScheme.outlineVariant,
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        TextFormField(
+                          controller: _titleController,
+                          decoration: InputDecoration(
+                            labelText: 'Title',
+                            prefixIcon: const Icon(Icons.title),
+                            filled: true,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          validator: (value) =>
+                          value == null || value.isEmpty
+                              ? 'Title is required'
+                              : null,
+                        ),
+                        const SizedBox(height: 16),
+                        TextFormField(
+                          controller: _descriptionController,
+                          maxLines: 4,
+                          decoration: InputDecoration(
+                            labelText: 'Description',
+                            prefixIcon: const Icon(Icons.notes),
+                            filled: true,
+                            alignLabelWithHint: true,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-                validator: (value) =>
-                value == null || value.isEmpty ? 'Required' : null,
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _descriptionController,
-                decoration: const InputDecoration(
-                  labelText: 'Description',
+
+                const SizedBox(height: 20),
+
+                Card(
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(
+                      color: theme.colorScheme.outlineVariant,
+                    ),
+                  ),
+                  child: ListTile(
+                    leading: const Icon(Icons.alarm),
+                    title: const Text('Reminder'),
+                    subtitle: Text(
+                      _reminderAt == null
+                          ? 'No reminder set'
+                          : _reminderAt!.toLocal().toString(),
+                    ),
+                    trailing: TextButton(
+                      onPressed: _pickReminder,
+                      child: Text(
+                        _reminderAt == null ? 'Add' : 'Change',
+                      ),
+                    ),
+                  ),
                 ),
-                maxLines: 3,
-              ),
-              const SizedBox(height: 16),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Reminder'),
-                subtitle: Text(
-                  _reminderAt == null
-                      ? 'No reminder set'
-                      : _reminderAt.toString(),
+
+                const SizedBox(height: 32),
+
+                SizedBox(
+                  height: 52,
+                  child: ElevatedButton.icon(
+                    icon: Icon(isEdit ? Icons.check : Icons.add),
+                    label: Text(
+                      isEdit ? 'Update Task' : 'Create Task',
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                    onPressed: _saveTask,
+                  ),
                 ),
-                trailing: IconButton(
-                  icon: const Icon(Icons.alarm),
-                  onPressed: _pickReminder,
-                ),
-              ),
-              const Spacer(),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: _saveTask,
-                  child: Text(isEdit ? 'Update Task' : 'Create Task'),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
