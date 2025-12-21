@@ -37,7 +37,7 @@ class AppRouter {
             builder: (_, __) => const NewsScreen(),
           ),
           GoRoute(
-            path: '/news/:id',
+            path: '/news/details',
             builder: (context, state) {
               final article = state.extra as NewsArticle;
               return NewsDetailScreen(article: article);

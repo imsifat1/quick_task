@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:timezone/data/latest.dart' as tz;
 
@@ -16,6 +17,7 @@ void main() async {
   Hive.registerAdapter(TaskModelAdapter());
   await NotificationService().initNotifications();
   tz.initializeTimeZones();
+  await dotenv.load(fileName: '.env.example');
 
   runApp(
     BlocProvider(
